@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}
+<title>Results</title>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    <h1 class="text-center my-5">Results</h1>
+    <div class="table-responsive">
+        <table class="table" id="myTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Tweet</th>
+                    <th>Sentiment</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in data %}
+                <tr>
+                    <td>{{ row['Tweet ID'] }}</td>
+                    <td>{{ row['Tweet Report'] }}</td>
+                    <td>{{ row['Sentiment'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <h1 class="text-center my-5">Bar Graph</h1>
+    {{plot_html|safe}}
+</div>
+
+
+{% endblock %}
+
+{% block js %}
+<script>
+    let table = new DataTable('#myTable');
+</script>
+{% endblock %}

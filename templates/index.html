@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <h1 class="my-5 text-center">Twitter Sentiment Analysis</h1>
+
+    <div class="col-md-6 mx-auto">
+        <form method="POST" action="/results">
+
+            <div class="text-center pt-3">
+                <button type="submit" class="btn btn-lg btn-primary">Analyze</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
